@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8c09b33a911673ad44f5bc7c89babbc30d005eb4fd841fd1b33bd9df71074a36",
-      "source": {
-        "revision": "11960eb126d31e6a0cda3aaedaab66b93e8792a1",
-        "path": "README.md",
-        "sha256": "ae36152bbc0c03a5270daac71ba334834e97139819d925371866948b289ff6cd",
-        "authors": [
-          "Weilin Zhang",
-          "Fengyuan Chen",
-          "Hongjian Li",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Page fifteen, Question Three dot Two, the example with shift minus one and both multipliers equal to one.\n第十五页，问题三点二中偏移参数为负一、两个乘数均为一的例问。",
-        "prior_credit": "Zhang, Chen, Li, and Yuan posed this question and proved the square-minus-one representation in Theorem One dot Two of the same version.\n张、陈、李、袁提出了这一问题，并在同版定理一点二中证明了平方减一形式的表示定理。"
-      },
       "reading": {
         "en": {
           "statement": "Can every positive rational number $q$ be represented by positive integers $m$ and $n$ satisfying\n\n$$q = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
@@ -38,7 +23,46 @@
           "title": "平方加一与平方的欧拉函数商能否表示所有正有理数",
           "value": "本题考察当分子中的欧拉函数取值于平方加一形式的正整数时，这类函数值之商能否覆盖全部正有理数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零与负有理数在前提外，零见证由严格正性排除。允许单位见证。n 为正保证其平方及该平方的欧拉函数均为正。",
+        "correspondence": {
+          "conclusion": "每个正有理数 q 等于正整数 m 的平方加一的欧拉函数值除以正整数 n 的平方的欧拉函数值。证明或否证这一闭合命题可分别回答原问。",
+          "correspondence": "先全称量化 q，再为该 q 存在量化 m 和 n。等号左边是 q，右边的分子先平方、加一、取欧拉函数值，分母先平方、取欧拉函数值，最后在有理数内相除。实际发布请求、管理回读的中英题面与冻结英文原稿一致。",
+          "definitions": "论文第 28–29 行定义自然数为正整数及欧拉函数，原文为“Let N be the set of all positive integers.”。Lean 的自然数含零，由见证的严格正性落实原文约定。Nat.totient 对应欧拉函数。",
+          "hypotheses": "对有理数 q 假设严格正。见证 m、n 均严格正。作者固定 t 为负一，两个乘数为一，由专化后的公式直接表达。",
+          "reviewer": "site-review-HrZ61LgYsq-iFOAhyzJPihM6TbpC-tNOXsuzTDlDKog",
+          "scope": "只收录作者明确提出的平方加一例问。问题三点二的一般问句量化对所有正有理数通用的正乘数。紧随例问的追问把表示对象限为正整数指数的二的幂。第十四页问题三点一询问两个纯平方的欧拉函数值的三次方与五次方之商。",
+          "source_statement": "印刷页与 PDF 第十五页，问题三点二的中间例问，固定文本第 895–899 行。起首原文为“For example, let t = −1, k = 1 and l = 1. Can every positive rational number q be”。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib，使用有理数、自然数及标准 Nat.totient。论文定理一点二提供原问动机。固定上游文件的 result 声明回答问题三点一。",
+        "domains": "q 在有理数域中取正值，m 和 n 在自然数中取严格正值。平方、加一和欧拉函数在自然数中计算，函数值嵌入有理数域。",
+        "evidence": {
+          "audit_sha256": "cc4a3cd78c63986685a47c11c294d3e0855a757f049e428988472d7c05b7b412",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a812fe7a7245f13975de47552d0fdc5c3f59d49be95231be9dc357c9f6f82a18"
+        },
+        "nonvacuity": "q 取一时，m 和 n 都取一，分子为二的欧拉函数值，分母为一的欧拉函数值，两者都等于一。",
+        "preparer": "site-publication-11960eb126d31e6a0cda3aaedaab66b93e8792a1",
+        "reviewer": "site-review-HrZ61LgYsq-iFOAhyzJPihM6TbpC-tNOXsuzTDlDKog",
+        "source_sha256": "ae36152bbc0c03a5270daac71ba334834e97139819d925371866948b289ff6cd",
+        "target_digest": "8c09b33a911673ad44f5bc7c89babbc30d005eb4fd841fd1b33bd9df71074a36"
+      },
+      "source": {
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Page fifteen, Question Three dot Two, the example with shift minus one and both multipliers equal to one.\n第十五页，问题三点二中偏移参数为负一、两个乘数均为一的例问。",
+        "path": "README.md",
+        "prior_credit": "Zhang, Chen, Li, and Yuan posed this question and proved the square-minus-one representation in Theorem One dot Two of the same version.\n张、陈、李、袁提出了这一问题，并在同版定理一点二中证明了平方减一形式的表示定理。",
+        "revision": "11960eb126d31e6a0cda3aaedaab66b93e8792a1",
+        "sha256": "ae36152bbc0c03a5270daac71ba334834e97139819d925371866948b289ff6cd"
+      },
+      "state": "ready",
+      "target_digest": "8c09b33a911673ad44f5bc7c89babbc30d005eb4fd841fd1b33bd9df71074a36"
     }
   }
 }
