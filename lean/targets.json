@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-045935-29BA-SquarePlusOneTotientQuotientsCoverPositiveRationals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8c09b33a911673ad44f5bc7c89babbc30d005eb4fd841fd1b33bd9df71074a36",
+      "source": {
+        "revision": "11960eb126d31e6a0cda3aaedaab66b93e8792a1",
+        "path": "README.md",
+        "sha256": "ae36152bbc0c03a5270daac71ba334834e97139819d925371866948b289ff6cd",
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Page fifteen, Question Three dot Two, the example with shift minus one and both multipliers equal to one.\n第十五页，问题三点二中偏移参数为负一、两个乘数均为一的例问。",
+        "prior_credit": "Zhang, Chen, Li, and Yuan posed this question and proved the square-minus-one representation in Theorem One dot Two of the same version.\n张、陈、李、袁提出了这一问题，并在同版定理一点二中证明了平方减一形式的表示定理。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Can every positive rational number $q$ be represented by positive integers $m$ and $n$ satisfying\n\n$$q = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
+          "title": "Positive rational numbers as totient quotients of a square plus one and a square",
+          "value": "This asks whether every positive rational can be represented when the argument of the numerator totient is constrained to be one more than a square."
+        },
+        "zh": {
+          "statement": "对每个正有理数 $q$，是否都存在正整数 $m$ 和 $n$，使得\n\n$$q = \\frac{\\varphi(m^2+1)}{\\varphi(n^2)}.$$",
+          "title": "平方加一与平方的欧拉函数商能否表示所有正有理数",
+          "value": "本题考察当分子中的欧拉函数取值于平方加一形式的正整数时，这类函数值之商能否覆盖全部正有理数。"
+        }
+      }
+    }
+  }
 }
