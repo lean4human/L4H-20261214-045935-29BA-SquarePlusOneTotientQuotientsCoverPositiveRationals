@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "`q = 0` 以及负有理数使 `0 < q` 为假，蕴含式在这些值上自动成立。正分数 `q = 1/2` 与单位值 `q = 1` 都满足前提，因此都属于作者要求表示的范围。",
+      "clause": "positive-rational",
+      "conclusion": "每个满足 `0 < q` 的 `q : ℚ` 都须有一对严格正的自然数见证，使后件最后一项 `q = (Nat.totient (m ^ 2 + 1) : ℚ) / (Nat.totient (n ^ 2) : ℚ)` 成立。这落实了原文对所有正有理数的表示要求。",
+      "definitions": "论文中的正有理数在 Lean 中由 `ℚ` 和其严格序 `0 < q` 共同描述，其中零也是有理数。`q` 可以是任何正分数，右端两个自然数欧拉函数值先转换为 `ℚ` 再相除。",
+      "dependencies": "冻结 `Target.lean` 只导入 `Mathlib`。该项使用 Mathlib 中 `ℚ` 的类型、零与严格序来限定目标值，后续等式使用同一有理数类型中的相等关系与除法。",
+      "hypotheses": "进入 `∀ q : ℚ, 0 < q →` 的蕴含后件时，可用的关于 q 的假设是 `0 < q`。`0 < m` 和 `0 < n` 是后件中的见证条件，例问给定的 t = −1、k = l = 1 已落实在商式里。",
+      "nonvacuity": "在 `ℚ` 中取 `q = 1/2` 满足 `0 < q`。用 `m = 1`、`n = 2` 得 `m ^ 2 + 1 = 2` 与 `n ^ 2 = 4`，欧拉函数值分别为 1 与 2，故转换后在 `ℚ` 中相除确实等于 q。",
+      "quantifiers": "原文的 every positive rational number q 由 `∀ q : ℚ, 0 < q →` 表达。先任取有理数 q，再在严格正的前提下进入 `∃ m n : ℕ`，因此允许每个 q 各自取得一对见证。",
+      "scope_and_credit": "Zhang、Chen、Li、Yuan 在 arXiv 第一版第十五页问题 3.2 的平方加一例问中要求覆盖全部正有理数，Lean 以 `∀ q : ℚ, 0 < q →` 保留该范围。紧随其后的追问只涉及 `2^w`，其中 w 为正整数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "`m = 0` 或 `n = 0` 都会使相应的严格正性合取项为假。`m = 1` 或 `n = 1` 都通过各自的正性条件，且原文和 Lean 的条件都允许 `m = n`，如 `m = n = 1`。",
+      "clause": "positive-integer-witnesses",
+      "conclusion": "原文要求同一对 m 与 n 满足显示等式。Lean 将 `0 < m`、`0 < n` 与 `q = (Nat.totient (m ^ 2 + 1) : ℚ) / (Nat.totient (n ^ 2) : ℚ)` 合取于同一存在式中，所以代入商式的正是满足这两项正性条件的见证。",
+      "definitions": "论文把自然数约定为正整数，而 Lean 的 `ℕ` 包含零。`∃ m n : ℕ, 0 < m ∧ 0 < n ∧` 用各自的严格正性条件恢复原文的定义域，m 与 n 分别成为分子和分母公式中的平方底数。",
+      "dependencies": "冻结目标使用 Mathlib 提供的自然数 `ℕ`、严格序与标准 `Nat.totient`。论文对正整数的定义由 `0 < m ∧ 0 < n` 直接实现，两个见证的合法性由这两个合取项表达。",
+      "hypotheses": "在给定 `q : ℚ` 且 `0 < q` 的前提下，存在式要求同一对 `m n : ℕ` 同时满足 `0 < m` 和 `0 < n`。原文 positive integers 同时修饰 m 与 n，Lean 用合取分别落实这两项条件。",
+      "nonvacuity": "对 `q = 1` 取 `m = n = 1`，两个 `0 <` 条件都成立，且 `Nat.totient 2 = Nat.totient 1 = 1`。这对单位见证同时满足正性合取和有理数等式。",
+      "quantifiers": "`∃ m n : ℕ` 位于 `∀ q : ℚ, 0 < q →` 的后件中，原文要求给定任意正 q 后选出 m 和 n。两个变量覆盖 `0 < m ∧ 0 < n ∧` 之后的同一个等式，每个 q 允许选取各自的一对见证。",
+      "scope_and_credit": "两个正整数见证 m 与 n 属于 Zhang、Chen、Li、Yuan 在第一版第十五页问题 3.2 的例问。一般问句先选定供所有 q 使用的乘数 k、l，本例由作者取 k = l = 1，Lean 存在量化的是随后为当前 q 选择的 m 与 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "由 `0 < n` 得 `n ^ 2 ≥ 1`，而 1 与 `n ^ 2` 互素，所以 `Nat.totient (n ^ 2) ≥ 1`，转换到 `ℚ` 后分母仍严格为正。特别是 `n = 1` 时分母为 1，Lean 的除法在整个见证范围内均对应原文的通常除法。",
+      "clause": "totient-quotient",
+      "conclusion": "显示公式的左端 `q` 与右端都取值于 `ℚ`。Lean 等式的分子是 `Nat.totient (m ^ 2 + 1)` 转为有理数后的值，分母是 `Nat.totient (n ^ 2)` 转为有理数后的值，顺序和输入精确对应原式。",
+      "definitions": "对正整数输入 a，论文的欧拉函数 φ(a) 计数从 1 至 a 中与 a 互素的整数。Lean 先在 `ℕ` 中计算 `m ^ 2 + 1`、`n ^ 2` 及其 `Nat.totient` 值，再以两处 `: ℚ` 将函数值转换为有理数，因而 `/` 表示有理数除法。",
+      "dependencies": "冻结目标只导入 `Mathlib`。自然数上的平方和加法产生 `Nat.totient` 的输入，该标准函数返回自然数，两次从 `ℕ` 到 `ℚ` 的转换使等号两端以及右端除法具有原公式所需的有理数类型。",
+      "hypotheses": "原文一般式取 t = −1、k = l = 1 后，两个自变量化为 m²+1 与 n²。Lean 的 `0 < m` 给出 `m ^ 2 + 1 ≥ 2`，`0 < n` 给出 `n ^ 2 ≥ 1`，两个输入因而都在论文所用欧拉函数的正整数定义域内。",
+      "nonvacuity": "取 `m = n = 1` 时，自变量为 2 与 1，分别只有 1 是不超过自变量且与之互素的正整数，所以 `Nat.totient 2` 与 `Nat.totient 1` 都等于 1，原等式与 Lean 等式均由 `q = 1` 实现。",
+      "quantifiers": "商式中的 `q` 来自 `∀ q : ℚ`，两个 `Nat.totient` 的输入分别使用 `∃ m n : ℕ` 中绑定的 m 和 n。等式在 `0 < q` 的后件中，与这同一对见证的两个正性条件一起构成存在式的内容。",
+      "scope_and_credit": "平方加一与平方的商式归于 Zhang、Chen、Li、Yuan 在 arXiv 第一版第十五页问题 3.2 的固定例问。定理 1.2 的平方减一表示是作者提出该例问的动机，问题 3.1 则研究纯平方的欧拉函数值的三次方与五次方之商。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a812fe7a7245f13975de47552d0fdc5c3f59d49be95231be9dc357c9f6f82a18",
+  "repository": "lean4human/L4H-20261214-045935-29BA-SquarePlusOneTotientQuotientsCoverPositiveRationals",
+  "reviewer_operation": "site-review-HrZ61LgYsq-iFOAhyzJPihM6TbpC-tNOXsuzTDlDKog",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 与固定文本的第 1、2、14、15 页逐字对合，PDF 的字形坐标确认末问的 w 为上标。第十四页问题 3.1 起于关于 gcd(ar, bs) 等于二的四元组讨论，问每个正有理数能否用正整数见证写成纯平方欧拉函数值的三次方与五次方之商。定理 1.2 的平方减一表示引出第十五页问题 3.2。一般问句在给定非平方整数 t 后先选正整数 k、l，再为每个正有理数选正整数 m、n。m²−t 须为正，以满足论文的欧拉函数定义域。中间例问固定 t 为负一、k 和 l 为一，再对每个正有理数选择见证。末问对每个正整数指数 w，要求同一商式表示 2 的 w 次方。例问若成立，一般问在 t 为负一时获得一对乘数，末问也随之成立。论文第 28–29 行定义正整数与欧拉函数。冻结原稿的三个连续摘句覆盖目标值、见证和等式，均在冻结 Lean 中落实。实际发布和管理回读的双语公式经 KaTeX 0.19.1 渲染，两种语言各七处，均无错误或警告。",
+  "source_digest": "ae36152bbc0c03a5270daac71ba334834e97139819d925371866948b289ff6cd",
+  "target_id": "proposition"
+}
